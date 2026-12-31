@@ -2,159 +2,111 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <title>Lotto · Unity 与 XR 交互作品集</title>
-  <meta name="description" content="Lotto 的 Unity 与 XR 开发作品。浏览虚拟博物馆实录、敦煌莫高窟数字体验馆、城市数字孪生系统和 Pico 交互实验。">
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./site.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Lotto 的 Unity 与 XR 交互作品集。浏览项目实录、交互演示与 Unity 脚本。">
+  <title>Lotto · XR 交互作品集</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="figures.js"></script>
+  <script defer src="site.js"></script>
 </head>
-<body id="top">
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" stroke-linejoin="round" fill="currentColor"/></symbol>
-    <symbol id="max" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
-    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M12 .8A11.5 11.5 0 0 0 8.36 23.2c.58.11.79-.25.79-.56v-2.16c-3.21.7-3.88-1.37-3.88-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.76 2.69 1.25 3.36.95.11-.74.41-1.25.74-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.17 1.18 1.89-.52 3.9-.52 5.78 0 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.76.11 3.05a4.5 4.5 0 0 1 1.19 3.1c0 4.43-2.7 5.4-5.27 5.68.42.36.79 1.06.79 2.15v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8Z"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22.5 6.9a3 3 0 0 0-2.3-2.2C18.6 4.2 15.4 4.2 12 4.2s-6.6 0-8.2.5a3 3 0 0 0-2.3 2.2 25.7 25.7 0 0 0 0 10.2 3 3 0 0 0 2.3 2.2c1.6.5 4.8.5 8.2.5s6.6 0 8.2-.5a3 3 0 0 0 2.3-2.2 25.7 25.7 0 0 0 0-10.2ZM10 15.7V8.3l6.3 3.7Z" fill-rule="evenodd"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13.5 4-4M7.8 10.8l-3 3a4.4 4.4 0 0 0 6.2 6.1l3-3M16.2 13.2l3-3A4.4 4.4 0 0 0 13 4.1l-3 3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </svg>
-  <a href="#work" class="skip">跳到项目索引</a>
-  <header class="wrap">
-    <a class="identity" href="#top" aria-label="Lotto 首页"><img src="./assets/mark.svg" alt="" width="36" height="36">Lotto</a>
-    <span class="role">XR 交互作品集</span>
-    <nav aria-label="主导航">
-      <a href="#work">项目索引</a>
-      <a href="#about">关于我</a>
-      <a href="https://github.com/Lottoabc" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
-    </nav>
+  <header>
+    <div class="bar">
+      <a href="#museum" class="brand">Lotto<span>.</span></a>
+      <nav aria-label="切换项目">
+        <a href="#museum">VR 博物馆</a>
+        <a href="#dunhuang">敦煌莫高窟</a>
+        <a href="#twin">数字孪生</a>
+        <a href="#pico">Pico 交互</a>
+      </nav>
+      <div class="contact">
+        <a href="https://github.com/Lottoabc" target="_blank" rel="noopener" title="Lotto 的 GitHub" aria-label="GitHub 主页"><svg><use href="#github"/></svg></a>
+        <a href="mailto:lotto125zero@gmail.com" title="lotto125zero@gmail.com" aria-label="发送邮件"><svg><use href="#mail"/></svg></a>
+      </div>
+    </div>
   </header>
-  <main class="wrap">
-    <section class="feature" aria-labelledby="feature-title">
-      <div class="intro">
-        <p class="eyebrow"><span></span>精选项目 <i>/</i> Unity &amp; XR</p>
-        <h1 id="feature-title"><span>VR</span> 博物馆</h1>
-        <p class="stack">Unity <b>·</b> SteamVR <b>·</b> XR Interaction Toolkit</p>
-        <p class="abstract">在这座用 Unity 搭建的博物馆里，你可以拿起展品看细节，用手柄指向一幅画，展开它的介绍。打开菜单，还能切换展厅材质、调整光线。</p>
-        <div class="actions">
-          <a class="primary" data-video="museum" href="https://www.youtube.com/watch?v=VGgtfCvVX90"><svg><use href="#play"/></svg>观看演示</a>
-          <a class="source" href="https://github.com/Lottoabc/Lotto-Portfolio/tree/main/MuseumScript" target="_blank" rel="noopener"><svg><use href="#code"/></svg>项目代码 <svg><use href="#external"/></svg></a>
+  <main>
+    <div class="heading">
+      <h1>VR 博物馆漫游与交互</h1>
+      <div class="byline"><a href="https://github.com/Lottoabc" target="_blank" rel="noopener">Lotto</a><span id="stack">Unity · SteamVR · XR Interaction Toolkit</span></div>
+      <div class="actions">
+        <a id="watch" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VGgtfCvVX90"><svg><use href="#play"/></svg><span>演示视频</span></a>
+        <a id="code" href="https://github.com/Lottoabc/Lotto-Portfolio/tree/main/MuseumScript" target="_blank" rel="noopener"><svg><use href="#github"/></svg>项目代码</a>
+        <button id="share"><svg><use href="#link"/></svg><span>复制链接</span></button>
+      </div>
+    </div>
+    <figure data-page="museum">
+      <div id="gallery">
+        <div class="stage">
+          <img class="photo" id="base" src="assets/white.webp" alt="白墙和木地板的画廊" width="1560" height="878">
+          <img class="photo" id="overlay" src="assets/hall.webp" alt="暖色墙面和石材地面的画廊" width="1440" height="810">
+          <div class="compare">
+            <span class="label left">石材地面</span><span class="label right">木质地板</span>
+            <div class="line"><span><svg><use href="#split"/></svg></span></div>
+            <input type="range" aria-label="左右拖动，对比展厅材质" value="50" min="0" max="100" step=".25" id="splitter">
+          </div>
+          <button id="enlarge" aria-label="放大实录画面"><svg><use href="#expand"/></svg></button>
+        </div>
+        <div class="modes" role="group" aria-label="切换实录画面">
+          <button aria-pressed="true">材质对比</button>
+          <button>展厅漫游</button>
+          <button>射线选择</button>
+          <button>影像讲解</button>
+          <button>显示设置</button>
         </div>
       </div>
-      <figure class="gallery" aria-label="博物馆实录画廊" tabindex="0">
-        <button class="screen" aria-label="放大当前实录画面">
-          <img id="still" width="1440" height="810" src="./assets/hall.webp" alt="窗格的光影落在陈列油画的展厅地面上" fetchpriority="high">
-          <span class="zoom"><svg><use href="#max"/></svg></span>
-        </button>
-        <figcaption>
-          <div class="caption" aria-live="polite"><span class="fig-no">Fig. 01</span><span class="fig-title">绘画展厅</span><button class="time" title="从此处播放实录"><svg><use href="#play"/></svg><span>02:07</span></button></div>
-          <div class="arrows">
-            <button data-step="-1" aria-label="上一张"><svg class="prev"><use href="#right"/></svg></button>
-            <button data-step="1" aria-label="下一张"><svg><use href="#right"/></svg></button>
-          </div>
-        </figcaption>
-        <div class="strip" role="group" aria-label="选择实录片段"></div>
+      <figcaption aria-live="polite"><strong id="fig">图 1</strong><span id="caption"></span><button id="stamp"></button></figcaption>
+    </figure>
+    <section id="study" hidden>
+      <figure id="film" hidden>
+        <video controls playsinline preload="metadata"></video>
+        <figcaption>项目实录</figcaption>
+      </figure>
+      <figure id="method">
+        <div class="stages" role="group" aria-label="选择步骤查看说明"></div>
+        <figcaption><strong id="method-title"></strong><span id="method-text" aria-live="polite"></span></figcaption>
       </figure>
     </section>
-    <section id="work" aria-labelledby="work-title">
-      <div class="toolbar">
-        <h2 id="work-title">项目索引<sup id="count" aria-live="polite">04</sup></h2>
-        <div class="filters" role="group" aria-label="按类型筛选">
-          <button data-filter="all" aria-pressed="true">全部</button>
-          <button data-filter="xr" aria-pressed="false">VR 体验</button>
-          <button data-filter="museum" aria-pressed="false">数字展馆</button>
-          <button data-filter="twin" aria-pressed="false">数字孪生</button>
-          <button data-filter="interaction" aria-pressed="false">交互开发</button>
-        </div>
-      </div>
-      <details id="museum" data-category="xr museum">
-        <summary><span class="num">01</span><strong>VR 博物馆</strong><span class="tools">SteamVR · XR Toolkit · URP</span><span class="toggle"></span></summary>
-        <div class="detail">
-          <div>
-            <h3>在展厅里调整画面</h3>
-            <p>手柄呼出面板后，可以切换墙面和地板材质，或调整色温、色调、曝光与饱和度。滑杆通过事件监听修改 URP 的后处理参数。展厅还用到了烘焙光照、光照探针和 DOTween 动画。</p>
-            <div class="links"><a data-video="museum" href="https://www.youtube.com/watch?v=VGgtfCvVX90">观看演示</a><a href="https://github.com/Lottoabc/Lotto-Portfolio/blob/main/MuseumScript/GameManager.cs" target="_blank" rel="noopener">调色脚本 ↗</a></div>
-          </div>
-          <div class="experiment">
-            <div class="compare">
-              <img src="./assets/gallery.webp" alt="画廊实录原图" loading="lazy">
-              <img src="./assets/gallery.webp" alt="" loading="lazy">
-              <span class="divider"></span>
-              <input type="range" value="50" aria-label="拖动分隔线对比原图与调色预览">
-            </div>
-            <div class="legend"><span>实录原图</span><span>拖动对比</span><span>网页调色预览</span></div>
+    <article>
+      <div><h2>项目简介</h2><p id="abstract"></p></div>
+      <h2 id="technical">技术实现</h2>
+      <dl></dl>
+      <section class="adjust" data-page="museum">
+        <h2>画面调节</h2>
+        <p>用实录截图模拟展厅内的调色面板。拖动滑杆预览，按住原图按钮对照。</p>
+        <div class="lab">
+          <img id="preview" src="assets/gallery.webp" alt="可调节显示参数的绘画展厅截图" width="1440" height="810" loading="lazy">
+          <div id="values">
+            <label>曝光<input type="range" min="-10" max="10" value="0"><output>0</output></label>
+            <label>色调<input type="range" min="-90" max="90" value="0"><output>0</output></label>
+            <label>饱和度<input type="range" min="-100" max="100" value="0"><output>0</output></label>
+            <div><button id="original">按住看原图</button><button id="reset">重置</button></div>
           </div>
         </div>
-      </details>
-      <details id="dunhuang" data-category="xr museum">
-        <summary><span class="num">02</span><strong>敦煌莫高窟数字体验馆</strong><span class="tools">Unity · XRTK · PXR</span><span class="toggle"></span></summary>
-        <div class="detail">
-          <div>
-            <h3>按顺序拼合佛像</h3>
-            <p>参观者把部件放到对应位置，触发器先比对名称，再检查拼装顺序。全部完成后，介绍文字逐字出现。场景切换和文字动画分别由 PXR 和 Unity 协程控制。</p>
-            <div class="links"><a data-video="dunhuang" href="https://www.youtube.com/watch?v=RVqD44g99II">观看演示</a><a href="https://github.com/Lottoabc/Lotto-Portfolio/blob/main/ComepetitionScript/FFFManager.cs" target="_blank" rel="noopener">顺序判断脚本 ↗</a></div>
-          </div>
-          <div class="demo">
-            <h4>试试拼接顺序</h4>
-            <p>依次选择头部、躯干、左手、右手和底座。</p>
-            <div id="parts"><button>底座</button><button>左手</button><button>头部</button><button>右手</button><button>躯干</button></div>
-            <div class="status"><output id="progress">已完成 0 / 5</output><button id="restart">重置</button></div>
-          </div>
-        </div>
-      </details>
-      <details id="twin" data-category="twin">
-        <summary><span class="num">03</span><strong>虚实共融孪生系统</strong><span class="tools">Unity · 高德 API · DeepSeek</span><span class="toggle"></span></summary>
-        <div class="detail">
-          <div>
-            <h3>让虚拟城市跟着现实变化</h3>
-            <p>我把城市的时间和天气数据接入 Unity，用环境组件表现气候和昼夜变化。用户也可以向场景中的 AI 助手询问当前状态，或了解下一步怎么操作。</p>
-            <div class="links"><a data-video="twin" href="https://www.youtube.com/watch?v=VPIWn6czRpc">观看演示</a></div>
-          </div>
-          <div class="demo">
-            <h4>昼夜变化示意</h4>
-            <div class="sky"><span></span></div>
-            <div class="clock"><label for="hour">模拟时间</label><input id="hour" type="range" min="0" max="1439" step="1" value="1040"><output id="time" for="hour">17:20</output></div>
-          </div>
-        </div>
-      </details>
-      <details id="pico" data-category="xr interaction">
-        <summary><span class="num">04</span><strong>PicoSDK 与 XR Toolkit 交互实践</strong><span class="tools">PicoSDK · XR Toolkit</span><span class="toggle"></span></summary>
-        <div class="detail">
-          <div>
-            <h3>从手势追踪到物件吸附</h3>
-            <p>这组实验包括凝视选择、手势识别、攀爬、钢琴和射击。以物件吸附为例，物件放进插槽之后才能唤出菜单，取出时菜单自动收起。</p>
-            <div class="links"><a data-video="pico" href="https://www.youtube.com/watch?v=lkxX5npWaH0">观看演示</a><a href="https://github.com/Lottoabc/Lotto-Portfolio/blob/main/PicoSDK_Interaction_Note/InSocketToAlter.cs" target="_blank" rel="noopener">吸附脚本 ↗</a></div>
-          </div>
-          <div class="demo">
-            <h4>插槽交互示意</h4>
-            <p id="hint" aria-live="polite">先将物件放入插槽，再激活菜单。</p>
-            <div class="socket"><button id="insert">放入物件</button><button id="activate" aria-expanded="false" aria-controls="item-menu" disabled>打开菜单</button></div>
-            <div id="item-menu" hidden>物件菜单 <button id="inspect">查看状态</button></div>
-          </div>
-        </div>
-      </details>
-    </section>
-    <section id="about">
-      <h2>关于我</h2>
-      <div><p>你好，我是 Lotto。我用 Unity 开发 XR 应用，主要做虚拟展馆、数字孪生和手势交互。欢迎来信交流项目或合作。</p>
-        <a id="contact" href="mailto:lotto125zero@gmail.com"><svg><use href="#mail"/></svg>lotto125zero@gmail.com</a>
-        <button id="copy" aria-label="复制邮箱地址">复制邮箱</button>
-      </div>
-    </section>
+      </section>
+    </article>
+    <aside><a id="prev"><svg><use href="#arrow"/></svg><span></span></a><a id="next"><span></span><svg><use href="#arrow"/></svg></a></aside>
   </main>
-  <footer class="wrap"><span>© Lotto</span><a href="#top">回到顶部 ↑</a></footer>
-  <dialog id="viewer" aria-labelledby="viewer-title">
-    <div class="viewer-bar"><strong id="viewer-title"></strong><button id="dismiss" aria-label="关闭" autofocus><svg><use href="#close"/></svg></button></div>
+  <footer id="author">
+    <strong>Lotto</strong><span>Unity 与 XR 交互开发</span>
+    <a href="mailto:lotto125zero@gmail.com">lotto125zero@gmail.com</a>
+  </footer>
+  <dialog aria-labelledby="modal-title">
+    <div class="modal-bar"><strong id="modal-title"></strong><button id="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
     <div id="media"></div>
-    <div class="viewer-foot">
-      <div class="arrows">
-        <button data-step="-1" aria-label="上一张"><svg class="prev"><use href="#right"/></svg></button>
-        <button data-step="1" aria-label="下一张"><svg><use href="#right"/></svg></button>
-      </div>
-      <span id="load-state" role="status"></span>
-      <a id="mirror" target="_blank" rel="noopener">在 YouTube 打开 ↗</a>
-    </div>
+    <div class="video-links"><span id="state"></span><a target="_blank" rel="noopener" id="youtube">在 YouTube 打开 ↗</a></div>
   </dialog>
 </body>
 </html>
